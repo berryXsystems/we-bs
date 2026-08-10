@@ -1,15 +1,15 @@
 "use client";
 
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import { motion, MotionConfig } from "framer-motion";
 
 // ─── CHAPTER DEFINITIONS ────────────────────────────────────────────────
 const CHAPTERS = [
-  { id: "origin",      label: "Origin",      scene: 0  },
-  { id: "what-we-do",  label: "What We Do",  scene: 1  },
-  { id: "mission",     label: "Mission",     scene: 2  },
+  { id: "origin",      label: "Home",        scene: 0  },
+  { id: "proof",       label: "Proof",       scene: 1  },
+  { id: "case-study",  label: "Case Study",  scene: 2  },
   { id: "services",    label: "Services",    scene: 3  },
-  { id: "pilot",       label: "Case Study",  scene: 7 },
+  { id: "how-we-work", label: "How We Work", scene: 7  },
   { id: "sectors",     label: "Sectors",     scene: 8  },
   { id: "philosophy",  label: "Philosophy",  scene: 9  },
   { id: "contact",     label: "Contact",     scene: 10 },
@@ -127,16 +127,16 @@ function Modal({ isOpen, onClose }) {
 
         {submitted ? (
           <div className="success-msg">
-            <div className="success-icon">✦</div>
+            <div className="success-icon">&#10022;</div>
             <h3>Assessment Initiated</h3>
             <p>Our architects will contact you within one business day to begin your operational intelligence assessment.</p>
           </div>
         ) : (
           <>
-            <div className="modal-eyebrow">BerryX Systems · Strategic Advisory</div>
+            <div className="modal-eyebrow">BerryX Systems &middot; Strategic Advisory</div>
             <h2 className="modal-title">Request an AI Readiness Assessment</h2>
             <p className="modal-sub">
-              Tell us about your operational environment. We will identify where intelligence creates the highest impact — at no cost, no obligation.
+              Tell us about your operational environment. We will identify where intelligence creates the highest impact &mdash; at no cost, no obligation.
             </p>
             <form onSubmit={handleSubmit} noValidate>
               <div className="form-row-pair">
@@ -186,7 +186,7 @@ function Modal({ isOpen, onClose }) {
                   <path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
                 </svg>
               </button>
-              <p className="form-footnote">No cost · No commitment · Response within one business day</p>
+              <p className="form-footnote">No cost &middot; No commitment &middot; Response within one business day</p>
             </form>
           </>
         )}
@@ -200,13 +200,11 @@ export default function Sections() {
   const [modalOpen,     setModalOpen]     = useState(false);
   const [activeChapter, setActiveChapter] = useState("origin");
 
-  // Scroll to a specific scene by index (0-based)
   const navigateTo = (sceneIndex) => {
     const vh = window.innerHeight;
     window.scrollTo({ top: sceneIndex * vh, behavior: "smooth" });
   };
 
-  // Scroll-spy: map scroll position → active chapter
   useEffect(() => {
     const SCENE_COUNT = 11;
     const onScroll = () => {
@@ -216,10 +214,10 @@ export default function Sections() {
       const sceneIndex = Math.round(progress * (SCENE_COUNT - 1));
 
       if      (sceneIndex <= 0)                         setActiveChapter("origin");
-      else if (sceneIndex === 1)                        setActiveChapter("what-we-do");
-      else if (sceneIndex === 2)                        setActiveChapter("mission");
+      else if (sceneIndex === 1)                        setActiveChapter("proof");
+      else if (sceneIndex === 2)                        setActiveChapter("case-study");
       else if (sceneIndex >= 3 && sceneIndex <= 6)      setActiveChapter("services");
-      else if (sceneIndex === 7)                        setActiveChapter("pilot");
+      else if (sceneIndex === 7)                        setActiveChapter("how-we-work");
       else if (sceneIndex === 8)                        setActiveChapter("sectors");
       else if (sceneIndex === 9)                        setActiveChapter("philosophy");
       else                                              setActiveChapter("contact");
@@ -230,90 +228,122 @@ export default function Sections() {
 
   return (
     <MotionConfig reducedMotion="user">
-      {/* ── CHAPTER NAVIGATOR ── */}
       <ChapterNav activeChapter={activeChapter} onNavigate={navigateTo} />
 
-      {/* ── SCROLL STORY — 11 × 100vh = 1100vh ── */}
+      {/* Scrollable story: 11 x 100vh = 1100vh */}
       <div style={{ position: "relative", zIndex: 10 }}>
 
-        {/* ══════════════════════════════════════════════════════
-            SCENE 1 · ORIGIN
-            Hero — immediately tells the visitor who BerryX Systems is.
-            ═══════════════════════════════════════════════════ */}
+        {/* ══ SCENE 1: HERO ══════════════════════════════════════ */}
         <SceneSection id="origin">
           <FadeIn>
             <div className="narr">
               <p className="narr-tag">BerryX Systems &mdash; Industrial Intelligence</p>
               <h1 className="narr-headline">
-                We build <em>AI systems</em><br />for businesses that<br />can't afford to be wrong.
+                We build <em>AI systems</em><br />for businesses that<br />cannot afford to be wrong.
               </h1>
               <p className="narr-sub">
-                From procurement to compliance, operations to risk —<br />
-                BerryX Systems is the intelligence layer your enterprise has been missing.
+                Young company. Real products. Already deployed.<br />
+                BerryX Pilot and BerryX Scout are both live &mdash;<br />
+                actively used by 100+ employees at a pharmaceutical distribution business.
               </p>
             </div>
           </FadeIn>
         </SceneSection>
 
-        {/* ══════════════════════════════════════════════════════
-            SCENE 2 · WHAT WE DO
-            Crystal-clear explanation for any first-time visitor.
-            ═══════════════════════════════════════════════════ */}
-        <SceneSection id="what-we-do">
+        {/* ══ SCENE 2: PROOF ═════════════════════════════════════ */}
+        <SceneSection id="proof">
           <FadeIn>
-            <div className="narr narr--wide">
-              <p className="narr-tag">What We Do</p>
-              <h2 className="narr-headline">
-                We replace guesswork<br />with <em>engineered intelligence.</em>
+            <div className="proof-card">
+              <p className="narr-tag" style={{ justifyContent: "flex-start", marginBottom: "1.2rem" }}>
+                Built for Real Businesses
+              </p>
+              <h2 className="proof-headline">
+                We did not start<br />with a pitch deck.<br />
+                We started with a <em>problem.</em>
               </h2>
-
-              {/* Three clear "what we do" pillars */}
-              <div className="what-we-do-grid">
-                <div className="wwd-item">
-                  <div className="wwd-icon">⬡</div>
-                  <h3>Custom AI Systems</h3>
-                  <p>We design and build proprietary AI platforms for your specific business — from predictive analytics engines to fully autonomous operational workflows.</p>
+              <p className="proof-tagline">
+                Our first deployment was not a prototype. It was a fully operational AI platform,
+                live in a pharmaceutical distribution business &mdash; managing inventory, payroll, sales
+                analytics, and field operations for over a hundred employees from day one.
+              </p>
+              <div className="proof-metrics">
+                <div className="proof-metric">
+                  <div className="proof-metric-number">100+</div>
+                  <div className="proof-metric-label">Active Users</div>
+                  <div className="proof-metric-sub">Employees using the platform daily</div>
                 </div>
-                <div className="wwd-item">
-                  <div className="wwd-icon">◈</div>
-                  <h3>Operational Intelligence</h3>
-                  <p>We embed AI directly into your operations — sharpening decisions across procurement, compliance, inventory, resource allocation, and risk management.</p>
+                <div className="proof-metric">
+                  <div className="proof-metric-number">2</div>
+                  <div className="proof-metric-label">Live Products</div>
+                  <div className="proof-metric-sub">BerryX Pilot &amp; BerryX Scout</div>
                 </div>
-                <div className="wwd-item">
-                  <div className="wwd-icon">◉</div>
-                  <h3>AI Readiness Advisory</h3>
-                  <p>We sit with your leadership team and map exactly where AI would create the highest impact in your organization — free of charge, before any commitment.</p>
+                <div className="proof-metric">
+                  <div className="proof-metric-number">5+</div>
+                  <div className="proof-metric-label">Core Modules</div>
+                  <div className="proof-metric-sub">Inventory, Sales, Payroll, Analytics, Reports</div>
                 </div>
               </div>
             </div>
           </FadeIn>
         </SceneSection>
 
-        {/* ══════════════════════════════════════════════════════
-            SCENE 3 · MISSION
-            Who BerryX Systems is — the vision statement.
-            ═══════════════════════════════════════════════════ */}
-        <SceneSection id="mission">
+        {/* ══ SCENE 3: CASE STUDY ════════════════════════════════ */}
+        <SceneSection id="case-study" style={{ alignItems: "center", justifyContent: "center", padding: "0 5%" }}>
           <FadeIn>
-            <div className="narr">
-              <p className="narr-tag">Our Mission</p>
-              <h2 className="narr-headline">
-                The intelligence layer<br />powering the next<br />generation of <em>industrial infrastructure.</em>
-              </h2>
-              <p className="narr-sub">
-                We combine artificial intelligence, operational data, and deep domain expertise<br />
-                to help organizations make better decisions — where those decisions truly matter.
-              </p>
+            <div className="case-study-card">
+              <div className="cs-header">
+                <div>
+                  <h2 className="cs-title">BerryX Pilot &mdash; Case Study</h2>
+                  <p className="cs-context">
+                    Pharmaceutical distribution business &middot; Gurugram, Haryana, India
+                  </p>
+                </div>
+                <div className="cs-badge-group">
+                  <span className="cs-badge cs-badge--live">Live &amp; Active</span>
+                  <span className="cs-badge">100+ Users</span>
+                  <span className="cs-badge">Pharma Distribution</span>
+                </div>
+              </div>
+
+              <div className="cs-phases">
+                <div className="cs-phase cs-phase--problem">
+                  <p className="cs-phase-label cs-phase-label--problem">The Problem</p>
+                  <ul>
+                    <li>Data siloed across departments with no unified view</li>
+                    <li>No real-time visibility into stock and inventory movement</li>
+                    <li>Manual, error-prone payroll and attendance tracking</li>
+                    <li>Delayed reporting and fragmented operational analytics</li>
+                    <li>Difficulty tracking field sales performance against targets</li>
+                  </ul>
+                </div>
+                <div className="cs-phase cs-phase--solution">
+                  <p className="cs-phase-label cs-phase-label--solution">What We Built</p>
+                  <ul>
+                    <li>Live stock management with unified operational tracking</li>
+                    <li>Real-time visual dashboards and sales performance metrics</li>
+                    <li>Automated attendance recording and payroll processing</li>
+                    <li>Custom business intelligence insights and predictive analytics</li>
+                    <li>Automated report generation with zero manual effort</li>
+                  </ul>
+                </div>
+              </div>
+
+              <p className="cs-features-label">Platform Features Deployed</p>
+              <div className="cs-feature-grid">
+                <span className="cs-feature">Inventory Management</span>
+                <span className="cs-feature">Sales Tracking</span>
+                <span className="cs-feature">Employee Management</span>
+                <span className="cs-feature">Payroll &amp; Attendance</span>
+                <span className="cs-feature">Real-Time Dashboards</span>
+                <span className="cs-feature">Automated Reporting</span>
+                <span className="cs-feature">Business Analytics</span>
+                <span className="cs-feature">Field Performance Monitoring</span>
+              </div>
             </div>
           </FadeIn>
         </SceneSection>
 
-        {/* ══════════════════════════════════════════════════════
-            SCENES 4a–4d · SERVICES
-            Four service pillars — open chapter-cards.
-            ═══════════════════════════════════════════════════ */}
-
-        {/* 4a — Decision Intelligence */}
+        {/* ══ SCENE 4a: SERVICE 01 ═══════════════════════════════ */}
         <SceneSection id="services" align="left">
           <FadeIn>
             <div className="chapter-card">
@@ -321,7 +351,7 @@ export default function Sections() {
               <p className="chapter-eyebrow">Decision Intelligence</p>
               <h3 className="chapter-title">Operational Decision Systems</h3>
               <p className="chapter-desc">
-                AI that sharpens every consequential decision — procurement, compliance, risk, and resource allocation — in environments where error is not an option.
+                AI that sharpens every consequential decision &mdash; procurement, compliance, risk, and resource allocation &mdash; in environments where error is not an option.
               </p>
               <div className="chapter-chips">
                 <span>Procurement</span>
@@ -333,7 +363,7 @@ export default function Sections() {
           </FadeIn>
         </SceneSection>
 
-        {/* 4b — Domain-Specific AI */}
+        {/* ══ SCENE 4b: SERVICE 02 ═══════════════════════════════ */}
         <SceneSection align="right">
           <FadeIn>
             <div className="chapter-card chapter-card--right">
@@ -341,7 +371,7 @@ export default function Sections() {
               <p className="chapter-eyebrow">Domain-Specific AI</p>
               <h3 className="chapter-title">AI Native to Your Sector</h3>
               <p className="chapter-desc">
-                Not adapted — native. Systems engineered to understand the regulatory constraints, operational rhythms, and data structures unique to your environment.
+                Not adapted &mdash; native. Systems engineered to understand the regulatory constraints, operational rhythms, and data structures unique to your environment.
               </p>
               <div className="chapter-chips">
                 <span>Manufacturing</span>
@@ -353,7 +383,7 @@ export default function Sections() {
           </FadeIn>
         </SceneSection>
 
-        {/* 4c — Custom AI Products */}
+        {/* ══ SCENE 4c: SERVICE 03 ═══════════════════════════════ */}
         <SceneSection align="left">
           <FadeIn>
             <div className="chapter-card">
@@ -361,7 +391,7 @@ export default function Sections() {
               <p className="chapter-eyebrow">Custom AI Products</p>
               <h3 className="chapter-title">Intelligent Platforms &amp; Portals</h3>
               <p className="chapter-desc">
-                From management dashboards to autonomous workflow engines — we design and build complete AI products owned entirely by your organisation, end-to-end.
+                From management dashboards to autonomous workflow engines &mdash; we design and build complete AI products owned entirely by your organisation, end-to-end.
               </p>
               <div className="chapter-chips">
                 <span>Workflow Automation</span>
@@ -372,7 +402,7 @@ export default function Sections() {
           </FadeIn>
         </SceneSection>
 
-        {/* 4d — Strategic Advisory */}
+        {/* ══ SCENE 4d: SERVICE 04 ═══════════════════════════════ */}
         <SceneSection align="right">
           <FadeIn>
             <div className="chapter-card chapter-card--amber chapter-card--right">
@@ -380,7 +410,7 @@ export default function Sections() {
               <p className="chapter-eyebrow">Strategic Advisory</p>
               <h3 className="chapter-title">AI Readiness Assessment</h3>
               <p className="chapter-desc">
-                Before a single line of code, our architects map your operational intelligence potential — at no cost, no obligation. This is where your transformation begins.
+                Before a single line of code, our architects map your operational intelligence potential &mdash; at no cost, no obligation. This is where your transformation begins.
               </p>
               <div className="chapter-chips">
                 <span>No Cost</span>
@@ -391,70 +421,53 @@ export default function Sections() {
           </FadeIn>
         </SceneSection>
 
-        {/* ══════════════════════════════════════════════════════
-            SCENE 8 · BERRYX PILOT — Flagship Platform
-            ═══════════════════════════════════════════════════ */}
-        <SceneSection id="pilot" style={{ alignItems: "center", justifyContent: "center", padding: "0 6%" }}>
+        {/* ══ SCENE 8: HOW WE WORK ═══════════════════════════════ */}
+        <SceneSection id="how-we-work">
           <FadeIn>
-            <div className="pilot-card">
-              {/* Header row */}
-              <div className="pilot-header">
-                <div className="pilot-badge">Flagship Platform · Multi-Sector ERP-Lite</div>
-                <a
-                  href={process.env.NEXT_PUBLIC_PILOT_URL || "/pilot"}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="pilot-try-btn"
-                  id="pilot-try-btn"
-                >
-                  Try It Live
-                  <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
-                    <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
-                  </svg>
-                </a>
-              </div>
-
-              {/* Product name */}
-              <h2 className="pilot-title">BerryX Pilot</h2>
-              <p className="pilot-subtitle">
-                Our signature modular operations engine designed to unify inventory, sales tracking, payroll, and real-time analytics into a single intelligent platform—built to replace manual spreadsheet chaos in any industry. *(Interactive demo below is pre-configured with a sample dataset for a pharmaceutical client).*
-              </p>
-
-              {/* Problem → Solution */}
-              <div className="pilot-cols">
-                <div className="pilot-col">
-                  <p className="pilot-col-label">The Problem</p>
-                  <ul className="pilot-list pilot-list--problem">
-                    <li>Data inconsistency across departments</li>
-                    <li>No real-time visibility into inventory and stock</li>
-                    <li>Manual, error-prone payroll and compensation</li>
-                    <li>Delayed reporting &amp; fragmented operational analytics</li>
-                    <li>Difficulty tracking field performance and targets</li>
-                  </ul>
+            <div className="narr" style={{ maxWidth: "880px" }}>
+              <p className="narr-tag">How We Work</p>
+              <h2 className="narr-headline" style={{ fontSize: "clamp(2.4rem, 4vw, 3.6rem)" }}>
+                Every system we build<br />follows one <em>discipline.</em>
+              </h2>
+              <div className="process-steps">
+                <div className="process-step">
+                  <div className="step-node">
+                    <span className="step-num">I</span>
+                  </div>
+                  <h3 className="step-title">Understand</h3>
+                  <p className="step-desc">We sit with your leadership and map every decision, friction point, and operational gap &mdash; before touching any technology.</p>
                 </div>
-                <div className="pilot-col-divider" />
-                <div className="pilot-col">
-                  <p className="pilot-col-label">What BerryX Pilot Does</p>
-                  <ul className="pilot-list pilot-list--solution">
-                    <li>Live stock management &amp; unified operational tracking</li>
-                    <li>Real-time visual dashboards &amp; sales performance metrics</li>
-                    <li>Automated attendance &amp; payroll processing engine</li>
-                    <li>Custom business intelligence insights &amp; predictive analytics</li>
-                    <li>Seamless, automated report generation — zero manual effort</li>
-                  </ul>
+                <div className="process-step">
+                  <div className="step-node">
+                    <span className="step-num">II</span>
+                  </div>
+                  <h3 className="step-title">Design</h3>
+                  <p className="step-desc">We architect the system around your data, workflows, and regulatory environment &mdash; nothing generic, nothing off-the-shelf.</p>
+                </div>
+                <div className="process-step">
+                  <div className="step-node">
+                    <span className="step-num">III</span>
+                  </div>
+                  <h3 className="step-title">Build</h3>
+                  <p className="step-desc">End-to-end engineering from architecture to production-grade deployment. Your team owns the IP entirely.</p>
+                </div>
+                <div className="process-step">
+                  <div className="step-node">
+                    <span className="step-num">IV</span>
+                  </div>
+                  <h3 className="step-title">Deploy</h3>
+                  <p className="step-desc">We stay through go-live and beyond. Onboarding, iteration, and continuous improvement until the system runs like your own.</p>
                 </div>
               </div>
             </div>
           </FadeIn>
         </SceneSection>
 
-        {/* ══════════════════════════════════════════════════════
-            SCENE 9 · SECTORS
-            ═══════════════════════════════════════════════════ */}
+        {/* ══ SCENE 9: SECTORS ═══════════════════════════════════ */}
         <SceneSection id="sectors">
           <FadeIn>
             <div className="narr">
-              <p className="narr-tag">The Outcome</p>
+              <p className="narr-tag">Where We Operate</p>
               <h2 className="narr-headline">
                 The next generation<br />of industrial infrastructure<br />runs on <em>intelligence.</em>
               </h2>
@@ -472,24 +485,20 @@ export default function Sections() {
           </FadeIn>
         </SceneSection>
 
-        {/* ══════════════════════════════════════════════════════
-            SCENE 10 · PHILOSOPHY
-            ═══════════════════════════════════════════════════ */}
+        {/* ══ SCENE 10: PHILOSOPHY ═══════════════════════════════ */}
         <SceneSection id="philosophy">
           <FadeIn>
             <div className="narr">
               <p className="narr-tag">The Philosophy</p>
               <h2 className="narr-headline">
-                Intelligence doesn&apos;t just<br />optimize. It <em>protects.</em><br />It <em>predicts. It decides.</em>
+                Intelligence does not<br />just optimize. It <em>protects.</em><br />It <em>predicts. It decides.</em>
               </h2>
               <p className="narr-sub">BerryX Systems is that intelligence.</p>
             </div>
           </FadeIn>
         </SceneSection>
 
-        {/* ══════════════════════════════════════════════════════
-            SCENE 11 · CONTACT
-            ═══════════════════════════════════════════════════ */}
+        {/* ══ SCENE 11: CONTACT ══════════════════════════════════ */}
         <SceneSection id="contact">
           <FadeIn>
             <div className="narr narr--cta">
@@ -506,6 +515,16 @@ export default function Sections() {
               >
                 Request an Assessment
               </button>
+
+              <div className="contact-info">
+                <span>BerryX Systems</span>
+                <span className="sep">&middot;</span>
+                <span>Gurugram, Haryana, India</span>
+                <span className="sep">&middot;</span>
+                <a href="mailto:berryxsystems@gmail.com" id="contact-footer-email">berryxsystems@gmail.com</a>
+                <span className="sep">&middot;</span>
+                <a href="https://www.linkedin.com/company/berryx-systems" target="_blank" rel="noopener noreferrer" id="contact-footer-linkedin">LinkedIn</a>
+              </div>
 
               <div className="industry-list">
                 <span>Manufacturing</span>
