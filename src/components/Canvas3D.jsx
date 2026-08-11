@@ -583,6 +583,8 @@ function Berry() {
   // Berry starts at top of tree (Y=7.2), falls to ground (Y=-4)
   const START_Y = 7.2;
   const END_Y = -4.0;
+  // Overall scale multiplier — bigger berry = more visible
+  const BERRY_SCALE = 2.2;
 
   useFrame(({ clock }) => {
     const p = scrollRef.current;
@@ -590,12 +592,12 @@ function Berry() {
 
     const appearIn  = remap(p, 0.62, 0.70, 0, 1);
     const fallT     = remap(p, 0.78, 0.90, 0, 1);
-    const dissolve  = remap(p, 0.90, 0.95, 1, 0);
+    const dissolve  = remap(p, 0.90, 0.97, 1, 0);
     const isFalling = p >= 0.78;
     const isResting = p >= 0.62 && p < 0.78; // Scene 5 — at crown of tree
 
     let berryY = START_Y;
-    let baseScale = clamp(appearIn, 0, 1);
+    let baseScale = clamp(appearIn, 0, 1) * BERRY_SCALE;
     let opacity = clamp(appearIn, 0, 1) * clamp(dissolve, 0, 1);
 
     if (isFalling) {
@@ -622,19 +624,19 @@ function Berry() {
         ? Math.cos(t * 2.1) * 0.12 * clamp(fallT, 0, 1)
         : Math.sin(t * 0.3) * 0.02;
 
-      groupRef.current.scale.setScalar(baseScale * opacity * heartbeat);
+      groupRef.current.scale.setScalar(clamp(baseScale * opacity * heartbeat, 0, 10));
       groupRef.current.rotation.y = rotY;
       groupRef.current.rotation.z = rotZ;
       groupRef.current.rotation.x = rotX;
     }
 
     if (drupeMatRef.current) {
-      // More intense pulse — drupelets glow hotter when falling
-      const fallBoost = isFalling ? clamp(fallT, 0, 1) * 0.6 : 0;
-      drupeMatRef.current.emissiveIntensity = 0.5 + Math.sin(t * 3.8) * 0.35 + fallBoost;
-      // Hue shift — warms from deep red toward orange as it falls
-      const warmth = isFalling ? clamp(fallT, 0, 1) * 0.04 : 0;
-      drupeMatRef.current.emissive.setHSL(0.97 - warmth, 0.85, 0.25);
+      // Intense orange-red glow that brightens further while falling
+      const fallBoost = isFalling ? clamp(fallT, 0, 1) * 1.8 : 0;
+      drupeMatRef.current.emissiveIntensity = 0.9 + Math.sin(t * 3.8) * 0.5 + fallBoost;
+      // Orange-red colour — matches the new site palette
+      const warmth = isFalling ? clamp(fallT, 0, 1) * 0.06 : 0;
+      drupeMatRef.current.emissive.setHSL(0.065 - warmth, 1.0, 0.42);
     }
     if (innerGlowRef.current) {
       const glowBase = opacity * 0.22 + Math.sin(t * 2.5) * 0.05;
@@ -646,9 +648,9 @@ function Berry() {
     }
 
     if (lightRef.current) {
-      const fallFlare = isFalling ? clamp(fallT, 0, 1) * 5 : 0;
-      lightRef.current.intensity = opacity * (4.5 + Math.sin(t * 4.2) * 1.2 + fallFlare);
-      lightRef.current.distance = isFalling ? 4 + clamp(fallT, 0, 1) * 4 : 4;
+      const fallFlare = isFalling ? clamp(fallT, 0, 1) * 12 : 0;
+      lightRef.current.intensity = opacity * (8.0 + Math.sin(t * 4.2) * 2.5 + fallFlare);
+      lightRef.current.distance = isFalling ? 8 + clamp(fallT, 0, 1) * 8 : 8;
     }
 
     // 💫 Rings: counter-rotate at different speeds, tilt changes during fall
@@ -683,49 +685,48 @@ function Berry() {
       >
         {/* Shared geometry — one small sphere reused for every drupelet */}
         <sphereGeometry args={[1, 14, 14]} />
-        {/* Rich deep-red/mulberry with slight wetness sheen */}
+        {/* Orange-red with glossy wetness sheen — visible and vibrant */}
         <meshStandardMaterial
           ref={drupeMatRef}
-          color="#2a0810"
-          roughness={0.35}
-          metalness={0.25}
-          emissive="#7a1a28"
-          emissiveIntensity={0.55}
+          color="#3a0c06"
+          roughness={0.25}
+          metalness={0.35}
+          emissive="#f97316"
+          emissiveIntensity={0.9}
         />
       </instancedMesh>
 
-      {/* Subtle inner volumetric glow — sphere slightly smaller than cluster
-          gives the berry a sense of translucent depth from within */}
+      {/* Bright orange inner volumetric glow */}
       <mesh ref={innerGlowRef}>
-        <sphereGeometry args={[0.30, 24, 24]} />
+        <sphereGeometry args={[0.45, 24, 24]} />
         <meshBasicMaterial
-          color="#c0203a"
+          color="#ff8c00"
           transparent
-          opacity={0.18}
+          opacity={0.32}
           depthWrite={false}
           side={THREE.BackSide}
         />
       </mesh>
 
-      {/* Orbiting ring 1 — amber, equatorial tilt */}
+      {/* Orbiting ring 1 — hot orange, equatorial tilt */}
       <mesh ref={ring1Ref} rotation={[Math.PI/3, 0, 0]}>
-        <ringGeometry args={[0.64, 0.67, 64]} />
-        <meshBasicMaterial color="#d4893a" transparent opacity={0.4} side={THREE.DoubleSide} depthWrite={false} />
+        <ringGeometry args={[0.80, 0.84, 64]} />
+        <meshBasicMaterial color="#f97316" transparent opacity={0.55} side={THREE.DoubleSide} depthWrite={false} />
       </mesh>
 
-      {/* Orbiting ring 2 — sage green, polar tilt */}
+      {/* Orbiting ring 2 — amber-white, polar tilt */}
       <mesh ref={ring2Ref} rotation={[-Math.PI/4, Math.PI/6, 0]}>
-        <ringGeometry args={[0.82, 0.845, 64]} />
-        <meshBasicMaterial color="#4a8860" transparent opacity={0.3} side={THREE.DoubleSide} depthWrite={false} />
+        <ringGeometry args={[1.10, 1.135, 64]} />
+        <meshBasicMaterial color="#ffba5a" transparent opacity={0.40} side={THREE.DoubleSide} depthWrite={false} />
       </mesh>
 
-      {/* Orbiting ring 3 — wide crimson halo, diagonal tilt */}
+      {/* Orbiting ring 3 — wide amber halo, diagonal tilt */}
       <mesh ref={ring3Ref} rotation={[Math.PI/6, Math.PI/3, 0]}>
-        <ringGeometry args={[1.05, 1.075, 64]} />
-        <meshBasicMaterial color="#9b1c2e" transparent opacity={0.22} side={THREE.DoubleSide} depthWrite={false} />
+        <ringGeometry args={[1.45, 1.475, 64]} />
+        <meshBasicMaterial color="#ea580c" transparent opacity={0.28} side={THREE.DoubleSide} depthWrite={false} />
       </mesh>
 
-      <pointLight ref={lightRef} color="#e8923a" intensity={4} distance={4} decay={2} />
+      <pointLight ref={lightRef} color="#ff9800" intensity={8} distance={8} decay={2} />
     </group>
   );
 }
@@ -1635,29 +1636,29 @@ function CameraRig() {
       lx = lerp(0, 0.5, t); ly = lerp(3.5, 5.0, t); lz = lerp(0, 0.3, t);
 
     } else if (p < 0.78) {
-      // Scene 5 — orbit around berry
+      // Scene 5 — close orbit around berry crown
       const t = remap(p, 0.65, 0.78, 0, 1);
-      const orbitAngle = t * Math.PI * 0.6;
+      const orbitAngle = t * Math.PI * 0.7;
       const startX = lerp(1.5, 0, remap(p, 0.65, 0.72, 0, 1));
-      cx = startX + Math.sin(orbitAngle) * 3.0;
-      cy = lerp(4.5, 7.5, remap(p, 0.65, 0.72, 0, 1));
-      cz = Math.cos(orbitAngle) * 3.0;
+      cx = startX + Math.sin(orbitAngle) * 2.2;  // tighter orbit
+      cy = lerp(4.5, 7.8, remap(p, 0.65, 0.72, 0, 1));
+      cz = Math.cos(orbitAngle) * 2.2;           // closer
       lx = 0; ly = 7.2; lz = 0;
 
     } else if (p < 0.88) {
-      // Scene 6 — follow berry falling
+      // Scene 6 — camera tracks the falling berry closely
       const t = remap(p, 0.78, 0.88, 0, 1);
       const berryY = lerp(7.2, -4.0, t);
-      cx = lerp(0, 0.8, t);
-      cy = berryY + 1.0;
-      cz = lerp(3.0, 3.5, t);
+      cx = lerp(0.5, 1.2, t);
+      cy = berryY + 1.8;          // slightly above berry centre
+      cz = lerp(2.5, 2.8, t);    // nice and close
       lx = 0; ly = berryY; lz = 0;
 
     } else {
-      // Scene 7 — pull back wide for rebirth
+      // Scene 7 — pull back wide for rebirth / final CTA
       const t = remap(p, 0.88, 1.0, 0, 1);
-      cx = lerp(0.8, 0, t); cy = lerp(-3.0, -2.0, t); cz = lerp(3.5, 5.5, t);
-      lx = 0; ly = lerp(-4, -3.5, t); lz = 0;
+      cx = lerp(1.2, 0, t); cy = lerp(-2.2, -1.5, t); cz = lerp(2.8, 5.0, t);
+      lx = 0; ly = lerp(-4, -3.0, t); lz = 0;
     }
 
     camTarget.current.set(cx, cy, cz);

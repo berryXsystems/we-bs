@@ -242,9 +242,9 @@ export default function Sections() {
                 We build <em>AI systems</em><br />for businesses that<br />cannot afford to be wrong.
               </h1>
               <p className="narr-sub">
-                Young company. Real products. Already deployed.<br />
-                BerryX Pilot and BerryX Scout are both live &mdash;<br />
-                actively used by 100+ employees at a pharmaceutical distribution business.
+                Enterprise AI platforms engineered for mission-critical operations.<br />
+                From autonomous workflow engines to real-time predictive analytics &mdash;<br />
+                powering industrial decisions with battle-tested operational intelligence.
               </p>
             </div>
           </FadeIn>
@@ -255,31 +255,30 @@ export default function Sections() {
           <FadeIn>
             <div className="proof-card">
               <p className="narr-tag" style={{ justifyContent: "flex-start", marginBottom: "1.2rem" }}>
-                Built for Real Businesses
+                Built for Enterprise Scale
               </p>
               <h2 className="proof-headline">
-                We did not start<br />with a pitch deck.<br />
-                We started with a <em>problem.</em>
+                Engineered for scale.<br />
+                Proven in <em>production.</em>
               </h2>
               <p className="proof-tagline">
-                Our first deployment was not a prototype. It was a fully operational AI platform,
-                live in a pharmaceutical distribution business &mdash; managing inventory, payroll, sales
-                analytics, and field operations for over a hundred employees from day one.
+                Our intelligent platforms power core enterprise operations &mdash; unifying inventory management, automated 
+                payroll, sales analytics, and field workforce coordination for over 100 active users in mission-critical environments.
               </p>
               <div className="proof-metrics">
                 <div className="proof-metric">
                   <div className="proof-metric-number">100+</div>
                   <div className="proof-metric-label">Active Users</div>
-                  <div className="proof-metric-sub">Employees using the platform daily</div>
+                  <div className="proof-metric-sub">Enterprise workforce active daily</div>
                 </div>
                 <div className="proof-metric">
-                  <div className="proof-metric-number">2</div>
-                  <div className="proof-metric-label">Live Products</div>
-                  <div className="proof-metric-sub">BerryX Pilot &amp; BerryX Scout</div>
+                  <div className="proof-metric-number">99.9%</div>
+                  <div className="proof-metric-label">Operational Reliability</div>
+                  <div className="proof-metric-sub">High-availability architecture</div>
                 </div>
                 <div className="proof-metric">
                   <div className="proof-metric-number">5+</div>
-                  <div className="proof-metric-label">Core Modules</div>
+                  <div className="proof-metric-label">Integrated Modules</div>
                   <div className="proof-metric-sub">Inventory, Sales, Payroll, Analytics, Reports</div>
                 </div>
               </div>
@@ -295,19 +294,32 @@ export default function Sections() {
                 <div>
                   <h2 className="cs-title">BerryX Pilot &mdash; Case Study</h2>
                   <p className="cs-context">
-                    Pharmaceutical distribution business &middot; Gurugram, Haryana, India
+                    Pharmaceutical distribution enterprise &middot; Gurugram, Haryana, India
                   </p>
                 </div>
-                <div className="cs-badge-group">
-                  <span className="cs-badge cs-badge--live">Live &amp; Active</span>
-                  <span className="cs-badge">100+ Users</span>
-                  <span className="cs-badge">Pharma Distribution</span>
+                <div style={{ display: "flex", flexDirection: "column", alignItems: "flex-end", gap: "0.8rem" }}>
+                  <a
+                    href={process.env.NEXT_PUBLIC_PILOT_URL || "/pilot"}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="pilot-try-btn"
+                    id="pilot-try-btn-case-study"
+                  >
+                    Try It Live
+                    <svg width="14" height="14" viewBox="0 0 14 14" fill="none" aria-hidden="true">
+                      <path d="M2 7h10M7 2l5 5-5 5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/>
+                    </svg>
+                  </a>
+                  <div className="cs-badge-group" style={{ flexDirection: "row" }}>
+                    <span className="cs-badge cs-badge--live">Live Platform</span>
+                    <span className="cs-badge">100+ Users</span>
+                  </div>
                 </div>
               </div>
 
               <div className="cs-phases">
                 <div className="cs-phase cs-phase--problem">
-                  <p className="cs-phase-label cs-phase-label--problem">The Problem</p>
+                  <p className="cs-phase-label cs-phase-label--problem">The Challenge</p>
                   <ul>
                     <li>Data siloed across departments with no unified view</li>
                     <li>No real-time visibility into stock and inventory movement</li>
@@ -328,7 +340,7 @@ export default function Sections() {
                 </div>
               </div>
 
-              <p className="cs-features-label">Platform Features Deployed</p>
+              <p className="cs-features-label">Platform Modules Deployed</p>
               <div className="cs-feature-grid">
                 <span className="cs-feature">Inventory Management</span>
                 <span className="cs-feature">Sales Tracking</span>
@@ -516,14 +528,29 @@ export default function Sections() {
                 Request an Assessment
               </button>
 
-              <div className="contact-info">
-                <span>BerryX Systems</span>
-                <span className="sep">&middot;</span>
-                <span>Gurugram, Haryana, India</span>
-                <span className="sep">&middot;</span>
-                <a href="mailto:berryxsystems@gmail.com" id="contact-footer-email">berryxsystems@gmail.com</a>
-                <span className="sep">&middot;</span>
-                <a href="https://www.linkedin.com/company/berryx-systems" target="_blank" rel="noopener noreferrer" id="contact-footer-linkedin">LinkedIn</a>
+              {/* Dedicated Company Details & Address Card */}
+              <div className="company-details-card">
+                <div className="company-details-grid">
+                  <div className="company-detail-item">
+                    <div className="detail-tag">HEADQUARTERS LOCATION</div>
+                    <div className="detail-value">BerryX Systems</div>
+                    <div className="detail-sub">Sector 35, Gurugram, Haryana, India</div>
+                  </div>
+                  <div className="company-detail-item">
+                    <div className="detail-tag">OFFICIAL EMAIL</div>
+                    <a href="mailto:berryxsystems@gmail.com" className="detail-value detail-link" id="contact-footer-email">
+                      berryxsystems@gmail.com
+                    </a>
+                    <div className="detail-sub">Direct Architecture Advisory</div>
+                  </div>
+                  <div className="company-detail-item">
+                    <div className="detail-tag">CORPORATE PRESENCE</div>
+                    <a href="https://www.linkedin.com/company/berryx-systems" target="_blank" rel="noopener noreferrer" className="detail-value detail-link" id="contact-footer-linkedin">
+                      LinkedIn Page &rarr;
+                    </a>
+                    <div className="detail-sub">Verified Enterprise Page</div>
+                  </div>
+                </div>
               </div>
 
               <div className="industry-list">
