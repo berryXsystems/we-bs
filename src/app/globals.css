@@ -18,7 +18,7 @@ img{max-width:100%}
     --shadow:0 20px 50px -24px rgba(12,36,48,.22);
     --shadow-sm:0 8px 22px -14px rgba(12,36,48,.25);
     --shadow-lg:0 40px 90px -36px rgba(6,40,36,.5);
-    --r:16px; --maxw:1140px;
+    --r:16px; --maxw:1240px;
     --ff-head:"Plus Jakarta Sans",system-ui,-apple-system,sans-serif;
     --ff-body:"Inter",system-ui,-apple-system,sans-serif;
     color-scheme:light;
@@ -191,7 +191,9 @@ img{max-width:100%}
   .rep-one{font-family:var(--ff-head);font-weight:800;font-size:18px;color:var(--brand);background:var(--brand-wash);padding:8px 18px;border-radius:999px}
 
   /* pain */
-  .quotes{display:grid;grid-template-columns:repeat(auto-fit,minmax(252px,1fr));gap:15px;margin-top:36px}
+  .quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:15px;margin-top:36px}
+  @media(max-width:820px){.quotes{grid-template-columns:repeat(2,1fr)}}
+  @media(max-width:520px){.quotes{grid-template-columns:1fr}}
   .quote{background:#fff;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:12px;padding:22px;box-shadow:var(--shadow-sm);transition:transform .2s,box-shadow .2s}
   .quote:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
   .quote p{font-size:15.5px;color:var(--ink-2);font-weight:500}
